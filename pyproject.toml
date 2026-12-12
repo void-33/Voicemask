@@ -1,0 +1,51 @@
+[project]
+name = "voicemask"
+version = "0.1.0"
+description = "Local, architecture-agnostic real-time voice anonymization runtime"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.2.6",
+    "onnxruntime==1.29.0",
+    "fastapi==0.115.12",
+    "uvicorn==0.34.2",
+    "soundfile==0.13.1",
+]
+
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project.optional-dependencies]
+export = [
+    "torch==2.15.0",
+    "onnx==1.19.0",
+]
+enroll = [
+    "requests==2.32.4",
+    "speechbrain==1.0.3",
+    "torchaudio==2.11.1+cpu",
+]
+test = [
+    "pytest==8.4.1",
+]
+
+[project.scripts]
+voicemask = "voicemask.cli:main"
+
+[tool.uv]
+package = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
+
+[tool.setuptools.packages.find]
+include = ["voicemask", "exporters"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
